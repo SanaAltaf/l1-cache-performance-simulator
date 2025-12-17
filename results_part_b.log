@@ -1,0 +1,71 @@
+========================================
+Fully Associative Cache Test
+Matrix: 64×64 = 4,096 elements = 16 KB
+Cache: 8 KB (128 lines, NO sets!)
+Organization: FULLY ASSOCIATIVE
+Replacement: Random
+========================================
+
+KEY FEATURE: Any address can map to ANY of the 128 lines
+Address breakdown: TAG (26 bits) | OFFSET (6 bits)
+No INDEX field - this is what makes it fully associative!
+========================================
+
+
+[28000] Starting INIT phase (row-major writes)...
+[32051000] INIT complete in 32012 cycles
+
+========== hase (row-major) ==========
+Accesses      : 4096
+Misses        : 256
+Hits          : 3840
+Mem txns (64B): 384
+Beats (8B)    : 3072
+Bytes xferred : 24576
+Miss Rate     : 6.25%
+Hit Rate      : 93.75%
+
+[32051000] Starting COLUMN-MAJOR phase (j outer, i inner)...
+[80458000] COLUMN-MAJOR complete in 48396 cycles
+
+========== lumn-major phase ==========
+Accesses      : 8192
+Misses        : 256
+Hits          : 7936
+Mem txns (64B): 384
+Beats (8B)    : 3072
+Bytes xferred : 24576
+Miss Rate     : 3.12%
+Hit Rate      : 96.88%
+
+[80458000] Starting ROW-MAJOR phase (i outer, j inner)...
+[128865000] ROW-MAJOR complete in 48396 cycles
+
+==========  Row-major phase ==========
+Accesses      : 8192
+Misses        : 256
+Hits          : 7936
+Mem txns (64B): 384
+Beats (8B)    : 3072
+Bytes xferred : 24576
+Miss Rate     : 3.12%
+Hit Rate      : 96.88%
+
+========================================
+        ALL PHASES COMPLETE
+========================================
+
+KEY FINDINGS:
+Fully associative cache should show BEST performance:
+- NO conflict misses (any line can hold any address)
+- Only capacity misses (when all 128 lines full)
+WARNING: top_matrix_fully_assoc_tb.v:185: a single % at the end of format string $display<%> will be displayed as '%'.
+- Expected column-major miss rate: ~20-25%
+WARNING: top_matrix_fully_assoc_tb.v:186: unknown format $display<% >.
+  (vs ~50<% >for direct-mapped)
+
+This is the IDEAL case - maximum flexibility!
+But hardware cost is HIGH (128 parallel comparators)
+========================================
+
+top_matrix_fully_assoc_tb.v:192: $finish called at 128864500 (1ps)
